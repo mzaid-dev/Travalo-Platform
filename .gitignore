@@ -46,3 +46,10 @@ app.*.map.json
 
 
 /docs/07_automated_workflow.md
+
+
+/lib/app/l10n
+/lib/app/router
+/lib/features/onboarding
+
+

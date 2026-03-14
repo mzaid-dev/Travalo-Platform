@@ -1,34 +1,41 @@
+import 'dart:ui';
 import 'package:flutter/material.dart';
 
-class SplashBackgroundGlow extends StatelessWidget {
+class GlowCircle extends StatelessWidget {
   final double size;
   final Color color;
   final double blur;
+  final double? left;
+  final double? top;
+  final double? right;
+  final double? bottom;
 
-  const SplashBackgroundGlow({
-    super.key,
+  const GlowCircle({
     required this.size,
     required this.color,
     required this.blur,
+    this.left,
+    this.top,
+    this.right,
+    this.bottom,
   });
-
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: color,
-        boxShadow: [
-          BoxShadow(
-            color: color,
-            blurRadius: blur,
-            spreadRadius: blur / 2,
-          ),
-        ],
+    return ImageFiltered(
+      imageFilter: ImageFilter.blur(
+        sigmaX: blur,
+        sigmaY: blur,
+        tileMode: TileMode.decal,
+      ),
+      child: Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: color,
+        ),
       ),
     );
-  }
+    }
 }
